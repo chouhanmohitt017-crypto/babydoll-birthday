@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Birthday Surprise ❤️</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            overflow: hidden;
+            height: 100vh;
+            background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #fbc2eb, #a18cd1);
+            background-size: 400% 400%;
+            animation: bg 12s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        @keyframes bg {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Floating Hearts */
+
+        .heart {
+            position: absolute;
+            bottom: -50px;
+            font-size: 20px;
+            animation: floatUp linear infinite;
+            opacity: .8;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0);
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-120vh);
+                opacity: 0;
+            }
+        }
+
+        /* Card */
+
+        .card {
+            width: 90%;
+            max-width: 600px;
+
+            padding: 40px 30px;
+
+            background: rgba(255, 255, 255, 0.15);
+
+            backdrop-filter: blur(15px);
+
+            border: 1px solid rgba(255, 255, 255, 0.25);
+
+            border-radius: 30px;
+
+            text-align: center;
+
+            color: white;
+
+            box-shadow: 0 8px 30px rgba(0, 0, 0, .15);
+        }
+
+        /* Loader */
+
+        .loader {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.08);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .loading-text {
+            font-size: 15px;
+            margin-bottom: 30px;
+            opacity: .9;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        h1 {
+            font-size: 2rem;
+            line-height: 1.4;
+            margin-bottom: 20px;
+            text-shadow:
+                0 0 10px rgba(255, 255, 255, .8),
+                0 0 20px rgba(255, 255, 255, .5);
+        }
+
+        p {
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            background: white;
+            color: #ff4f8b;
+            transition: .4s;
+        }
+
+        .btn:hover {
+            transform: scale(1.08);
+        }
+
+        .fade {
+            animation: fadeIn 1.5s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .footer {
+            margin-top: 15px;
+            font-size: 14px;
+            opacity: .8;
+        }
+
+        @media(max-width:600px) {
+
+            .card {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 1.6rem;
+            }
+
+            p {
+                font-size: .95rem;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Floating Hearts -->
+    <div id="hearts"></div>
+
+    <!-- Loading Screen -->
+    <div class="card" id="loadingCard">
+
+        <div class="loader">
+            ❤️ Loading Love ❤️
+        </div>
+
+        <div class="loading-text">
+            Preparing Something Special For MadamJi...
+        </div>
+
+    </div>
+
+    <!-- Welcome Screen -->
+    <div class="card hidden fade" id="welcomeCard">
+
+        <h1>
+            Someone Very Special Has A Birthday Today ❤️
+        </h1>
+
+        <p>
+            A little surprise created with lots of love,
+            care and beautiful wishes.
+        </p>
+
+        <button class="btn" onclick="goNext()">
+            Open Surprise 🎁
+        </button>
+
+        <div class="footer">
+            Made With ❤️ By KuchuPuchu
+        </div>
+
+    </div>
+
+    <script>
+
+        /* Loading Animation */
+
+        setTimeout(() => {
+
+            document.getElementById("loadingCard").classList.add("hidden");
+
+            document.getElementById("welcomeCard").classList.remove("hidden");
+
+        }, 3000);
+
+
+        /* Floating Hearts */
+
+        const heartsContainer =
+            document.getElementById("hearts");
+
+        function createHeart() {
+
+            const heart =
+                document.createElement("div");
+
+            heart.classList.add("heart");
+
+            heart.innerHTML = "❤️";
+
+            heart.style.left =
+                Math.random() * 100 + "vw";
+
+            heart.style.fontSize =
+                (15 + Math.random() * 20) + "px";
+
+            heart.style.animationDuration =
+                (5 + Math.random() * 5) + "s";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 10000);
+
+        }
+
+        setInterval(createHeart, 500);
+
+
+        /* Next Page */
+
+        function goNext() {
+
+            window.location.href = "page2.html";
+
+        }
+
+    </script>
+    <script>
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                const link = this.href;
+
+                document.body.style.opacity = "0";
+
+                setTimeout(() => {
+                    window.location.href = link;
+                }, 400);
+            });
+        });
+
+        window.onload = () => {
+            document.body.style.opacity = "1";
+        };
+
+        document.body.style.transition = "opacity 0.4s ease";
+    </script>
+    </div>
+</body>
+
+</html>
